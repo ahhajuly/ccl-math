@@ -33,9 +33,23 @@ h1{font-size:clamp(36px,8vw,56px);line-height:1.05;font-weight:700;color:var(--r
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #8d0f1b}
 .floor small{display:block;font-size:15px;color:#dbe7fb}
 
+#codebox{max-width:520px;margin:22px auto 18px}#codemsg{margin:0 0 10px;font-size:16px;line-height:1.4}#codef{align-items:end;margin:0;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}#codef[hidden],#sharebox[hidden],#trial[hidden]{display:none}#codef button{height:52px}#sharebox{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;min-height:44px}#share{width:24px;height:24px;accent-color:var(--sun)}.pickc .shut{border-style:dashed;opacity:.8;font-size:15px}#trial h3{margin:0 0 8px;color:var(--navy)}
 /* quiz */
+#opts .off{visibility:hidden}#walk p{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:8px 14px;font-size:21px;font-weight:600;margin-top:10px}#walk p:first-child{font-size:19px;font-weight:500}.ask{background:#fff3cf;border:3px solid #e08b00;border-radius:16px;padding:10px 14px}
+#tog{margin-top:18px}#tog h4{margin:0;font-size:21px;color:var(--navy)}#tog>div{border-top:2px solid #e7ebf3;padding:12px 0}#tog p{margin-top:4px}#tog b{font-weight:600}#tog small{display:block;font-size:15px;font-weight:500;color:#4a5b78}#tog em{font-style:normal;font-weight:600;color:var(--good)}#tog .low{color:var(--red)}#tog .tip{background:#fff3cf;border-radius:14px;padding:10px 14px}
+.ko{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:end;gap:4px 8px;padding:10px 12px 12px;border:4px solid var(--navy);border-radius:22px;background:linear-gradient(transparent 76%,#3f97f2 76%),repeating-linear-gradient(#fff 0 16px,#d3111c 16px 19px,#fff 19px 35px,#0a50c4 35px 38px);overflow:hidden}
+.ko .hero{width:112px;height:auto;margin:0!important}.bags{display:grid;grid-template-columns:repeat(var(--n),minmax(0,42px));gap:4px 6px;justify-content:center}
+.bag{position:relative}.bag svg{width:100%;height:auto;overflow:visible}.bag g{transform-origin:22px 0}.bag.now{filter:drop-shadow(0 0 5px #ffb300) drop-shadow(0 0 2px #ffb300)}
+.kot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--navy);font-weight:600;font-size:17px;line-height:1.25}#ko{margin-top:14px}#ko .kot{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:8px 8px 8px 14px}#fb .ko{margin-top:16px}
+#ko:not([hidden])~.card{margin-top:14px!important}#ko:not([hidden])~.card .peek{display:none}#ko:not([hidden])~#xi{margin-right:0}
+@media(prefers-reduced-motion:no-preference){.bag.now:not(.hit):not(.miss) g{animation:sway 1.6s ease-in-out infinite alternate}.bag.miss g{animation:wob .35s ease-in-out 5 alternate}.hit .out{animation:fly .75s .28s ease-in both}.hit .in{animation:starin .4s .95s ease-out both}.hit .pow{animation:pow .8s .25s ease-out both}.ko.go .hero{animation:kick .6s ease-in-out}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes wob{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}@keyframes fly{to{transform:translate(60px,-120px) rotate(300deg);opacity:0}}@keyframes starin{from{transform:scale(0)}70%{transform:scale(1.3)}}@keyframes pow{0%{opacity:0;transform:scale(.3)}30%,70%{opacity:1;transform:scale(1.5)}to{opacity:0;transform:scale(1.6)}}@keyframes kick{45%{transform:translate(34px,-10px) rotate(-6deg)}}}
+.bag .in,.bag .out,.bag .pow{transform-box:fill-box;transform-origin:center}.bag .pow{opacity:0}
+.mat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;color:var(--navy);font-size:16px;font-weight:600}.mat div{display:grid;grid-template-columns:repeat(5,22px);gap:3px;padding:5px;border:3px solid var(--navy);border-radius:10px;background:#fff}.mat i{height:22px;border-radius:6px;background:#e3e8f2}.mat .lit{background:var(--sun);box-shadow:inset 0 0 0 2px #e08b00}#endmat .mat{justify-content:center}
+.conf{position:fixed;left:50%;top:55%;z-index:9;pointer-events:none}.conf i{position:absolute;width:11px;height:15px;border-radius:3px;animation:conf 1.2s cubic-bezier(.15,.7,.4,1) forwards}@keyframes conf{60%{opacity:1}to{transform:translate(var(--x),calc(var(--y) + 60px)) rotate(var(--r));opacity:0}}
 #quiz,#end{flex:1;width:100%;max-width:760px;margin:0 auto;padding:14px 16px 32px}
 .top{display:flex;align-items:center;gap:12px}
+.xi{background:#fff;color:var(--ink);border:3px solid var(--navy);border-radius:18px;padding:10px 16px;max-width:520px}.floor .xi{margin:0 auto 20px}#xi{margin:12px 104px 0 0}#xi:not([hidden])+.card{margin-top:44px}
 .dots{flex:1;display:flex;gap:6px}
 .dots b{flex:1;height:14px;border-radius:9px;background:#fff;border:2px solid var(--navy)}
 .dots .now{background:var(--navy)}.dots .ok{background:#2fa55a}.dots .no{background:#ef6a5a}
@@ -105,6 +119,7 @@ h1{font-size:clamp(36px,8vw,56px);line-height:1.05;font-weight:700;color:var(--r
 .lab{display:grid;justify-items:center;gap:2px}#opts.wide .lab{font-size:19px}
 #fb .art,#fb .row2,#fb .eqs{margin:14px auto 0}
 .pickc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px;margin:6px auto 18px}
+#kept{margin-top:14px;font-weight:600}#pend{margin-top:14px;font-size:16px}
 /* end */
 #end{text-align:center}
 #end .hero{height:min(34vh,290px);width:auto;margin:6px auto 0}
@@ -124,21 +139,28 @@ h1{font-size:clamp(36px,8vw,56px);line-height:1.05;font-weight:700;color:var(--r
   <header><div class="school" lang="zh">石溪中文学校 · 袋鼠数学班</div><h1>CCL MK Class</h1><p>Warm-up before class <span lang="zh">课前热身</span></p><p id="topic">Class 1: Adding and subtracting</p></header>
   <div class="ring"><svg class="waves" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 92Q330 20 1000 0V300H0Z"/><path fill="#1f6fe0" d="M0 104Q330 32 1000 12V60Q420 62 0 176Z"/><path fill="#ffd95c" d="M0 190Q420 76 1000 74V92Q420 92 0 206Z"/><path fill="#0a50c4" d="M0 216Q440 100 1000 104V142Q460 124 0 252Z"/><path fill="#3f97f2" d="M0 262Q460 136 1000 156V300H0Z"/><path fill="var(--navy)" d="M0 300V286Q500 196 1000 286V300Z"/></svg><span id="hero"></span></div>
   <div class="floor">
+    <p class="xi">Hi! My name is <b>Giggle</b>! I’m from Stony Brook Center of Chinese Learning <span lang="zh">石溪中文学校</span>. Welcome to Math Kangaroo!</p>
     <p id="cl">Class</p>
     <div class="classes pickc" id="classes" role="group" aria-labelledby="cl"></div>
     <div class="who">
-      <label for="kid">Name 名字<input id="kid" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="First name or nickname"></label>
+      <label for="kid">Nickname 小名<input id="kid" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Not a full name"></label>
       <label for="day">Test date 日期<input id="day" type="date"></label>
     </div>
     <p>Pick your grade to start.</p>
     <div class="pick"><button class="big" id="g1">Grade 1</button><button class="big" id="g2">Grade 2</button></div>
-    <small>10 questions to warm up before class. Some may be new, and that is fine. We will learn them together. Results are not sent to anyone. Save the picture at the end if you want to share it with the teacher.</small>
-    <small lang="zh">课前热身，共 10 题。有些内容还没学过，不会也没关系，上课会一起学。结果不会自动发给任何人。想给老师看，请在最后存成图片再发给老师。</small>
+    <div id="codebox"><p id="codemsg" role="status"></p>
+      <form id="codef" class="who"><label for="code">Class code 班级代码<input id="code" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="quiet">Open 打开</button></form>
+      <label id="sharebox" hidden><input type="checkbox" id="share"> <span>Share my results with my teacher <span lang="zh">把结果告诉老师</span></span></label></div>
+    <small>10 questions to warm up before class. Some may be new, and that is fine. We will learn them together. <span id="privEn">Results are not sent to anyone.</span> At the end you can save a picture or an Excel file to share with the teacher.</small>
+    <small lang="zh">课前热身，共 10 题。有些内容还没学过，不会也没关系，上课会一起学。<span id="privZh">结果不会自动发给任何人。想给老师看，请在最后存成图片或 Excel 再发给老师。</span></small>
+    <div id="pend" hidden><span id="pendn"></span> <button class="quiet" id="again">Try again 重试</button></div>
   </div>
 </section>
 
 <section id="quiz" hidden>
-  <div class="top"><button class="quiet" id="home">Home</button><div class="dots" id="dots" aria-hidden="true"></div></div>
+  <div class="top"><button class="quiet" id="home">Home</button><div class="dots" id="dots" aria-hidden="true"></div><button class="quiet" id="snd"></button></div>
+  <div id="ko" hidden></div>
+  <p id="xi" class="xi" hidden></p>
   <div class="card">
     <div class="peek" id="peek"></div>
     <div class="meta"><span id="num"></span><button class="quiet" id="say">Read to me</button></div>
@@ -153,18 +175,24 @@ h1{font-size:clamp(36px,8vw,56px);line-height:1.05;font-weight:700;color:var(--r
 <section id="end" hidden>
   <div id="cheer"></div>
   <div class="card">
-    <h2 id="endh" tabindex="-1"></h2><p id="endp"></p>
+    <h2 id="endh" tabindex="-1"></h2><p id="endp"></p><div id="endmat"></div>
     <ul id="list"></ul>
-    <button class="big go" id="retry">Try the missed ones again</button>
+    <button class="big go" id="retry">Review the mistakes</button>
+    <button class="big go navy" id="more">One more quiz</button>
   </div>
+  <div class="card" id="trial" hidden><h3>Want more rounds with Giggle?</h3><p>This was the free trial. All 10 classes are for students in our Math Kangaroo class at Stony Brook Center of Chinese Learning, on Saturdays from January 9 to March 27, 2027.</p><p lang="zh">这是免费试玩。全部 10 课给石溪中文学校袋鼠数学班的学生使用。周六上课，2027 年 1 月 9 日到 3 月 27 日。</p></div>
   <div class="card grown">
     <h3>Learning review <span lang="zh">学习分析</span></h3>
     <p id="sum"></p>
     <div id="areas"></div>
+    <div id="tog" hidden></div>
     <div id="notes"></div>
+    <p id="kept" role="status"></p><p id="pend2" hidden><button class="quiet" id="again2">Send again 重新发送</button></p>
     <p class="fine" id="fine"></p>
     <button class="big go navy" id="keep">Save as picture 存成图片</button>
     <div id="out" hidden><p id="how" role="status"></p><img id="shot" alt=""></div>
+    <button class="big go navy" id="xl">Save to Excel 存成 Excel</button>
+    <p id="xlmsg" class="fine" role="status"></p>
     <button class="big go" id="nextkid">Next child 下一位</button>
   </div>
 </section>
@@ -800,7 +828,15 @@ const wordsEn=()=>{
   if(!c.length&&!r.length&&!w.length)out.push('Everything was right. Try some harder questions.');
   [['c',c],['r',r],['w',w]].forEach(([k,l])=>{if(l.length)out.push('Try this: '+byGrade(E.tips[k]))});
   return out};
+/* questions missed again while reviewing: how many times, which answer, and whether it was solved */
+const repeats=()=>Q[S.g].map((c,i)=>{const f=S.first,m=f.miss?.[i];if(!m?.length)return null;const all=[f.ans[i],...m].map(k=>c.o[k]),by={};let top=null;for(const v of all){by[v]=(by[v]||0)+1;if(by[v]>1&&by[v]>=(by[top]||0))top=v}
+  return{c,n:all.length,top,k:by[top]||0,st:f.help[i]?'help':f.fix[i]?'fix':'open'}}).filter(Boolean).sort((a,b)=>'help open fix'.indexOf(a.st)-'help open fix'.indexOf(b.st));
+const STATE={help:['Needs a helper','需要大人帮忙'],fix:['Solved in review','复习时做对了'],open:['Not solved yet','还没做对']};
+const TIMES=['','one','two','three','four','five'];
+const TIP=['Let your child explain the question first. Then try one like it with new numbers.','先请孩子讲讲题目，再换几个数字，一起做一道类似的题。'];
+const repeatLine=(r,zh)=>zh?`${r.c.z}：错了 ${r.n} 次${r.top!==null?`，其中 ${r.k} 次选了 ${r.top}`:''}。${STATE[r.st][1]}。`:`${r.c.t}: missed ${r.n} times${r.top!==null?`, picked ${r.top} ${TIMES[r.k]||r.k} times`:''}. ${STATE[r.st][0]}.`;
 const review=()=>{
+  const rs=repeats();$('tog').hidden=!rs.length;$('tog').innerHTML=!rs.length?'':`<h4>Practice together <span lang="zh">一起练习</span></h4>`+rs.map(r=>`<div><b>${r.c.t} <span lang="zh">${r.c.z}</span></b><small>${r.c.say||r.c.q}</small><p>Missed ${r.n} times${r.top!==null?`, picked ${r.top} ${TIMES[r.k]||r.k} times`:''}. The answer is ${r.c.a}.${r.top!==null&&r.c.no?.[r.top]?' '+r.c.no[r.top]:''}</p><p lang="zh">错了 ${r.n} 次${r.top!==null?`，其中 ${r.k} 次选了 ${r.top}`:''}。正确答案是 ${r.c.a}。</p><em class="${r.st==='fix'?'':'low'}">${STATE[r.st].join(' ')}</em></div>`).join('')+`<p class="tip">${TIP[0]} <span lang="zh">${TIP[1]}</span></p>`;
   $('areas').innerHTML=['c','r','w'].map(k=>{const t=tally(k),b=t.bad.length;if(!t.all)return '';
     return `<div><b>${areaEn(k)}<small lang="zh">${area(k)}</small></b><em class="${b>1?'low':''}">${t.all-b} / ${t.all}<small>${GRADEWORD(b).join(' ')}</small></em><span>${Array.from({length:t.all},(_,i)=>`<i class="${i<t.all-b?'on':''}"></i>`).join('')}</span></div>`}).join('');
   $('notes').innerHTML=wordsEn().map(p=>`<p>${p}</p>`).join('')+`<div lang="zh">${words().map(p=>`<p>${p}</p>`).join('')}</div>`;
@@ -834,7 +870,7 @@ function picture(){
     const yy=text(areaEn(k),M,y,470,29,ink,1);const y2=text(area(k),M,yy-4,470,25,soft);
     for(let i=0;i<t.all;i++)rect(i<t.all-b?'#2fa55a':'#e3e8f1',560+i*62,y+8,54,32,8);
     right(`${t.all-b} / ${t.all}`,W-M,y,32,ink,1);const v=GRADEWORD(b),col=b>1?'#c01827':'#17703a';right(v.join(' '),W-M,y+46,26,col,1);y=Math.max(y2,y+88)+8}
-  y+=26;const top=y,en=wordsEn(),say=words(),end=`${n} questions are a hint from one day, not a diagnosis. 只有 ${n} 道题，供参考，不是诊断。`;
+  y+=26;const top=y,rs=repeats(),en=[...wordsEn(),...(rs.length?['Practice together: '+rs.map(r=>repeatLine(r)).join(' ')+' '+TIP[0]]:[])],say=[...words(),...(rs.length?['一起练习：'+rs.map(r=>repeatLine(r,1)).join('')+TIP[1]]:[])],end=`${n} questions are a hint from one day, not a diagnosis. 只有 ${n} 道题，供参考，不是诊断。`;
   const panel=()=>{let v=text('Review and tips 分析和建议',M+32,top+28,900,40,navy,1)+8;for(const p of en)v=text(p,M+32,v,W-2*M-64,30,ink)+8;v+=8;x.fillStyle='#ead9a0';x.fillRect(M+32,v,W-2*M-64,3);v+=18;for(const p of say)v=text(p,M+32,v,W-2*M-64,30,ink)+8;return text(end,M+32,v+2,W-2*M-64,27,soft)+20};
   y=panel();rect('#fff3cf',M-8,top,W-2*M+16,y-top,28);panel(); // measure, paint the panel, write again
   y+=48;const o=document.createElement('canvas');o.width=W;o.height=y;o.getContext('2d').drawImage(cv,0,0);return o}
@@ -846,72 +882,186 @@ $('keep').onclick=()=>{
   if(mouse){const a=document.createElement('a');a.href=$('shot').src;a.download=`${S.who.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'result'}-class${S.c}-${S.day}.png`;a.click()}
   $('out').scrollIntoView({block:'start'})};
 
+/* ---------- results: each finished quiz is sent to the teacher's private Google Sheet. The address can only add a row, never read. ---------- */
+const SHEET='';
+/* ---------- class code: Classes 1 and 5 are a free trial, and the code opens all 10. Only a scrambled form of the code is in this page. ---------- */
+let CODE='';const KEY='eea49363b0763d0207abd54fa38b827a6b317396078a62af417a6a687b8487a8',tidy=t=>t.replace(/\s/g,'').toUpperCase(),FREE=[1,5],locked=c=>!CODE&&!FREE.includes(+c);
+const scramble=async t=>{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t),'PBKDF2',false,['deriveBits']);
+  return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('ccl-mk'),iterations:200000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+const memo=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){return ''}};
+const gate=msg=>{$('codef').hidden=!!CODE;$('sharebox').hidden=!(SHEET&&CODE);
+  $('codemsg').innerHTML=msg||(CODE?'✓ All 10 classes are open. <span lang="zh">10 课都已打开。</span>':'Classes 1 and 5 are free to try. In our class? Type the class code to open all 10. <span lang="zh">第 1 课和第 5 课免费试玩。已报名的家庭请输入班级代码，打开全部 10 课。</span>');
+  if(SHEET){const on=CODE&&$('share').checked;$('privEn').textContent=on?'The nickname, score and missed questions are sent to the teacher only.':'Results are not sent to anyone.';$('privZh').textContent=on?'小名、得分和错题会发给老师，只给老师看。':'结果不会发给任何人。想给老师看，请在最后存成图片或 Excel 再发给老师。'}};
+const unlock=async t=>{t=tidy(t);if(!t)return gate();let ok=false;try{ok=await scramble(t)===KEY}catch(e){}
+  if(ok){CODE=t;memo('code',t);gate();pickClass(S.g?S.c:SOON)}else{memo('code','');gate('This code is not right. Please check it with your teacher. <span lang="zh">代码不对，请和老师确认。</span>')}};
+$('codef').onsubmit=e=>{e.preventDefault();unlock($('code').value)};
+$('share').onchange=()=>{memo('share',$('share').checked?'yes':'');gate()};
+const waiting=[],done=[]; // done: every quiz finished since the page was opened, for the Excel file
+const told=()=>{if(!SHEET)return;const w=waiting.find(x=>x.id===S.rid),bad=S.rid&&done.find(x=>x.id===S.rid)?.bad;
+  $('kept').textContent=!S.rid?'':!S.code?(CODE?'Not sent to the teacher. 没有发给老师。':''):bad?'The class code is not right, so this result was not sent. You can save it as a picture. 班级代码不对，结果没有发送。可以存成图片。':!w?'Sent to the teacher. 已发给老师。':w.busy?'Sending… 正在发送…':'Not sent to the teacher yet. Please keep this page open and try again, or save it as a picture. 还没有发给老师，请不要关闭页面，再试一次，或存成图片。';
+  const late=waiting.filter(x=>!x.busy).length;$('pend').hidden=$('pend2').hidden=!late;$('pendn').textContent=`${late} result${late>1?'s':''} not sent yet. 有结果还没发送。`};
+const send=async w=>{w.busy=true;w.more=false;told();const stop=new AbortController(),t=setTimeout(()=>stop.abort(),30000);
+  try{const r=await fetch(SHEET,{method:'POST',body:JSON.stringify(w,(k,v)=>k==='busy'||k==='more'||k==='bad'?undefined:v),signal:stop.signal});const a=await r.json();if(!a.ok&&!a.code)throw 0;clearTimeout(t);w.bad=!a.ok;if(w.more&&a.ok)return send(w);w.busy=false;waiting.splice(waiting.indexOf(w),1)}catch(e){w.busy=false}clearTimeout(t);told()};
+/* one result for each quiz. Reviewing the mistakes updates the same one: the score stays the first try */
+const record=()=>{if(S.rid)return;$('xlmsg').textContent='';S.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);push()};
+const amend=()=>{clearTimeout(later);if(S.rid&&S.again&&repeats().length)push()};
+const push=()=>{
+  const q=Q[S.g],areas={};for(const k of 'crw'){const t=tally(k);areas[k]=[t.all-t.bad.length,t.all]}
+  const row={id:S.rid,code:S.code,who:S.who,day:S.day,c:S.c,topic:Q.topic,g:S.g,score:score(),n:q.length,areas,missed:q.filter((_,i)=>!S.first.res[i]).map(c=>c.t),note:words().join(' '),noteEn:wordsEn().join(' '),again:repeats().map(r=>repeatLine(r))};
+  let w=done.find(x=>x.id===S.rid);if(w)Object.assign(w,row);else done.push(w=row);
+  if(SHEET&&S.code&&!w.bad){if(!waiting.includes(w))waiting.push(w);if(w.busy)w.more=true;else send(w)}};
+$('again').onclick=$('again2').onclick=()=>waiting.filter(w=>!w.busy).forEach(send);
+addEventListener('beforeunload',e=>{if(waiting.length)e.preventDefault()});
+
+/* ---------- Save to Excel: a real .xlsx file, made on this device ---------- */
+const xlsx=rows=>{const enc=new TextEncoder(),x=v=>String(v??'').replace(/[^\t\n\r\x20-\uFFFD]/g,'').replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+  const cell=(v,c,r,b)=>{const at=String.fromCharCode(65+c)+(r+1);return typeof v==='number'?`<c r="${at}" s="${b}"><v>${v}</v></c>`:`<c r="${at}" s="${b}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`};
+  const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/',main=`xmlns="${ns}spreadsheetml/2006/main"`,rel=`${ns}officeDocument/2006/relationships`,wide=[14,12,7,34,7,7,7,20,16,16,40,50,70,70];
+  const files=[['[Content_Types].xml',`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['_rels/.rels',`<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`<workbook ${main} xmlns:r="${rel}"><sheets><sheet name="Results" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`<styleSheet ${main}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="1" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/worksheets/sheet1.xml',`<worksheet ${main}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wide.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((l,r)=>`<row r="${r+1}">${l.map((v,c)=>cell(v,c,r,r?0:1)).join('')}</row>`).join('')}</sheetData></worksheet>`]];
+  /* an .xlsx is a zip of these files, stored without compression */
+  const crc=b=>{let c=~0;for(const v of b){c^=v;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return~c>>>0},num=(...l)=>new Uint8Array(l.flatMap(([v,n])=>Array.from({length:n},(_,i)=>v>>>8*i&255)));
+  const out=[],dir=[];let at=0,size=0;for(const[n,t]of files){const name=enc.encode(n),b=enc.encode(head+t),same=[[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[crc(b),4],[b.length,4],[b.length,4],[name.length,2],[0,2]];
+    out.push(num([0x04034b50,4],...same),name,b);const d=num([0x02014b50,4],[20,2],...same,[0,2],[0,2],[0,2],[0,4],[at,4]);dir.push(d,name);at+=30+name.length+b.length;size+=d.length+name.length}
+  return new Blob([...out,...dir,num([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})};
+$('xl').onclick=()=>{if(/MicroMessenger/i.test(navigator.userAgent)){$('xlmsg').textContent='WeChat can’t save files. Open this page in Safari or Chrome. 微信里不能保存文件，请用 Safari 或 Chrome 打开本页。';return}
+  /* only this child: the same name on this page, or just this quiz if no name was typed */
+  const key=w=>w.trim().toLowerCase(),mine=done.filter(r=>r.id===S.rid||(key(S.who)&&key(r.who)===key(S.who)));
+  const of=a=>a.join(' of '),url=URL.createObjectURL(xlsx([['Name','Test date','Class','Topic','Grade','Score','Out of','Calculation or picture questions right','Reasoning right','Word problems right','Missed','Practice together 一起练习','Analysis in Chinese 中文分析','Analysis in English'],
+    ...mine.map(r=>[r.who.trim()||'(no name)',r.day,r.c,r.topic,r.g,r.score,r.n,of(r.areas.c),of(r.areas.r),of(r.areas.w),r.missed.join(', '),r.again.join(' '),r.note,r.noteEn])]));
+  const a=document.createElement('a');a.href=url;a.download=`${S.who.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'CCL'}-quiz-results-${today()}.xlsx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  $('xlmsg').textContent=`Look for the Excel file in your downloads. It has ${mine.length} result${mine.length>1?'s':''}. 请在“下载”里找 Excel 文件，共 ${mine.length} 条结果。`};
+
 /* ---------- game ---------- */
-const blank=(c=1)=>({c,who:'',day:today(),g:0,set:[],i:0,res:{},pick:null,done:false,again:false,first:{res:{},ans:{},ear:{}}});
+const blank=(c=1)=>({c,who:'',day:today(),g:0,set:[],i:0,res:{},pick:null,done:false,again:false,tries:{},help:{},first:{res:{},ans:{},ear:{},miss:{},fix:{},help:{}}});
 // the warm-up is done before class, so open on the next class (today's class counts)
 const nextClass=()=>{const l=Object.keys(CLASSES).map(Number);return l.find(n=>CLASSES[n].date>=today())||l[l.length-1]};
 let S=blank(nextClass());
 const pickClass=c=>{S.c=c;Q=CLASSES[c];$('topic').textContent=`Class ${c}, ${nice(Q.date).replace(/,.*/,'')}: ${Q.topic}`;const l=Object.keys(CLASSES);
-  $('classes').innerHTML=l.map(n=>`<button data-c="${n}" aria-pressed="${+n===+c}" aria-label="Class ${n}">${n}</button>`).join('')};
-$('classes').onclick=e=>{const b=e.target.closest('button');if(b)pickClass(+b.dataset.c)};
+  $('classes').innerHTML=l.map(n=>`<button data-c="${n}" aria-pressed="${+n===+c}" class="${locked(n)?'shut':''}" aria-label="Class ${n}${locked(n)?', locked':''}">${locked(n)?'🔒 ':''}${n}</button>`).join('')};
+$('classes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(locked(b.dataset.c)){gate();$('code').focus()}else pickClass(+b.dataset.c)};
 const cur=()=>Q[S.g][S.set[S.i]];
 const show=id=>['start','quiz','end'].forEach(s=>$(s).hidden=s!==id);
-const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
-const speak=t=>{hush();const u=new SpeechSynthesisUtterance(t.replace(/(\d) ?[−-] ?(?=[\d(])/g,'$1 minus ').replace(/×/g,' times ').replace(/÷/g,' divided by '));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
-if(!('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window))$('say').hidden=true;
+let saying=null;
+/* ---------- Giggle's voice: recorded, the same on every device ----------
+   Each file in voice/ is a row of small mp3s. VOX gives the size of each one in bytes. If a file is missing, Read to me uses the device's own voice. */
+const VOX={"1-1":[7440,8760,10800,33600,44880,9840,32520,39000,39360,37680],"1-2":[11880,11760,29280,27840,48480,42840,34080,44880,41880,39840],"2-1":[8280,13320,44040,26760,6600,24600,41280,14760,47160,28800],"2-2":[18960,20040,14760,42600,45360,14880,49320,26400,41640,39360],"3-1":[8880,9240,29520,34200,23040,40800,7200,31320,51600,31200],"3-2":[8400,11880,39720,29880,11040,11880,34320,11400,42360,40080],"4-1":[10920,9480,38400,40800,10680,28080,22680,40200,36960,35640],"4-2":[30000,27480,40440,50640,39000,48720,38400,41400,52320,48480],"5-1":[25440,12720,37080,39840,27360,39480,39240,45960,40080,32880],"5-2":[12720,22680,32640,45960,25440,61680,43800,20400,38280,42960],"6-1":[7680,40560,8400,35640,28920,11640,37560,31080,39000,35160],"6-2":[11160,11880,30240,39360,11400,30120,36600,50040,40080,33960],"7-1":[16680,15240,20520,52440,25200,18600,10800,43680,30600,38760],"7-2":[22200,61440,18600,42240,41160,20400,60480,42120,34680,40800],"8-1":[26760,30480,43200,26400,45360,37320,33000,43200,42360,15240],"8-2":[8400,31320,8040,26040,21000,29160,16200,67200,57120,33240],"9-1":[7680,8640,45360,41520,22680,42360,36960,28920,42960,40680],"9-2":[10440,8280,38160,42240,17760,32640,34560,11280,22680,61800],"10-1":[7320,46320,8520,32160,18000,10680,37080,28920,43800,40680],"10-2":[15120,20400,11160,43560,8400,62640,37560,57000,27120,20640],"giggle":[107280,95040,90720,90960,90360,91800,97080,89520,89760,91560,24120,36360,39960,40800,38520,39600,40320,15000,10560,15480,18120,12960,10920,19080,13080,13680,17280,13920,14760,21600,16800,19200,12240,18240,13440,18480,15720,17880,14400,16680,13920,15720,17760,21120,33480,33600,20520,20040,22680,40440,15600,14040,9120,13680,61680,30360,30600,32040,72480,66960,71760,65280,60120,70800,63240,51840,55680,11280,12840,14760,13920,11880,16440,20880,15720,18360,17400,21840,15840,22320,19920,42840],"e1-1":[20640,9720,10440,27600,10200,9360,15840,10680,10440,9360,22080,10200,10200,18720,29400,10320,24480,9120,9960,50040,11280,11640,10920,18000,9480,9840,10320,24240,11040,7920,11400,9600],"e1-2":[14160,12360,11520,14160,17760,14760,14280,28200,13080,14880,21720,17280,16800,18720,16920,16080,14640,25200,13560,14280,61080,14760,15720,14880,18000,11280,12240,14400,22080,12840,15120],"e2-1":[12000,12240,9240,23520,9240,8760,12480,23880,27360,12840,9000,9840,10680,16320,9240,12840,10320,42960,26640,12000,10680,22200,19200,9960],"e2-2":[16800,16440,12240,10800,25920,14160,25560,21960,20040,13920,15480,15240,8520,26280,25920,48600,21720,13440,12600,13920,11280,16200,26160,23760,23400,19920,16440,15720,57000,18360,20400,19320,19080,16560,22200],"e3-1":[34920,16920,11400,10200,24240,16080,11400,10200,22440,34320,9480,20640,9120,10920,21960,11400,9960,37440,18960,9480,10800],"e3-2":[26520,12120,14040,14040,12240,34920,15120,14280,18000,12600,36360,11040,23520,11760,11760,33000,11760,12840,8880,13800,12720,21600,10440,9960,14520,10800,9960,12840],"e4-1":[25200,12480,11520,12720,21720,9240,12480,10560,21240,9720,9960,18240,21840,9600,24120,9480,9600,9360,15000,17280,15840,10080,21480,13080,11400],"e4-2":[6600,10920,13440,10440,12240,26040,9840,12840,11400,19440,10680,12600,12240,18960,17280,37200,9720,9480,10560,17520,11880,22080,15480,14760,23160,12360,13200,17040,10920,10680],"e5-1":[23160,22320,13440,18120,10680,10320,9480,9480,22440,19320,13800,9960,23400,9360,9240,23880,10680,10440,11880,19320,9240,11640],"e5-2":[26880,11400,11520,12480,12720,10320,19920,12720,9840,17040,23400,13320,35160,17640,11760,13680,24840,16680,16200,9480,22080,11040,10080],"e6-1":[12600,9720,10800,18840,13320,17040,11160,10320,14760,11160,9120,26760,9360,10200,7680,10800,11640,13200,10320,10680,19320,10320,18960,10920,11760,18720],"e6-2":[14160,14880,9480,19320,17400,14760,15480,15240,12960,13800,13920,17640,13800,13560,11880,30360,11400,12480,9120,18240,16800,20280,31320,12960,12120,17760,12960,9960,19080,14520],"e7-1":[13200,12000,15840,13200,10920,23280,10080,10200,9840,9120,30840,9120,12360,9480,10680,27000,14040,20760,17280,11880],"e7-2":[13080,13800,25320,9840,10320,10920,11400,14160,24360,10920,12240,20640,9720,30840,12600,26520,15240,8880,26640,10800,11520,11280],"e8-1":[18960,9720,19560,10320,48000,9240,15360,22200,19440,9240,11760,10680,42360,16080,9960,20160],"e8-2":[35640,12600,13080,10680,45480,11160,21720,11880,32760,13320,20640,15000,9960,11400,11280,10680,17640,14400,11640,13320,19200,10680,13320,25200,13920],"e9-1":[12240,9720,10920,17040,11400,10320,18720,17400,11040,9960,11520,13080,9600,10680,35160,10800,19680,12000,10320,24600,17880,13320,11280,32640,12840],"e9-2":[17160,14520,13800,19320,11160,13200,34440,12240,13440,18360,12720,14760,6600,12000,14160,18240,16680,11640,15240,14400,13920,12480,16080,13080,12720,10080,14400,16560,11280,11520,11760],"e10-1":[11520,9120,10440,20640,17280,12600,9120,17880,9720,10440,22800,7680,9480,11040,14160,11880,10200,15000,9480,10200,13200,10440,10920,22920,12840],"e10-2":[17760,18960,15840,22800,10680,13800,11520,24240,15960,19440,33720,11280,26520,10560,10680,11280,25200,14880,12360,22560,24480,13920,13440,14400]};
+const LINES={"hello": ["I hope you guys brought a lot of energy today! Because we're about to crunch numbers like crazy! First we're gonna hop, jab, and add like some math-crazy kangaroos! Put your gloves up! Are you ready? Let's kick!", "Hey math champs! I hope you brought a whole bunch of energy today, because we're about to count like crazy! First we're gonna hop to ten, then hop all the way to a hundred! Ready to rumble? Let's hop!", "Whoa, whoa, whoa! Do you see all those groups of numbers? We're about to multiply like crazy bunnies! I mean, crazy kangaroos! Shake out your paws! Are you ready? Let's bounce!", "Okay, shape hunters! Make a triangle with your arms! Now make a great big circle! Now a square! Ooh, tricky! We're about to find shapes like crazy! Are you ready? Let's roll!", "Hey, puzzle builders! Fold your arms! Unfold your arms! Now fold up small like a tiny box, and pop! We're about to build and fold like crazy! Are you ready? Let's build!", "Everybody line up! No pushing, kangaroos! Today every puzzle tells a story, and you're the hero! Put on your listening ears! Open your super eyes! Are you ready? Let's jump in!", "Clap, stomp! Clap, stomp! Clap! What comes next? Stomp! You found the pattern! We're about to catch patterns like crazy! Keep that beat going! Are you ready? Let's dance!", "Tick tock, tick tock! It's math o'clock! Hold out your arms like a balance scale! Tip to the left! Tip to the right! Whoa, don't fall over! Are you ready? Let's go!", "Guess who's back? It's numbers and shapes, and they want a rematch! But you've been training so hard! Show me your strongest muscles! Wow! Gloves up! Are you ready? Let's win!", "This is it, champs! The very last class! Drum roll, please! You hopped, you jabbed, you solved so many puzzles! Now let's finish with the biggest bounce ever! Are you ready? Let's score big!"], "more": ["One more quiz? You are awesome! Let's hop again!"], "fix": ["Review the mistakes? Wow, you are so hard-working! Get it right, and we knock out the bag!", "Hooray for you! You went back to the tricky ones! Each one is a punching bag! Let's knock them out!", "Wow, you came back for the tough ones! That is so brave! Gloves up! Solve it, and we punch the bag!", "Yes! I love that you're trying again! Every right answer knocks out a bag! You can do it!", "High paw! You didn't give up! I'm so proud of you! Let's punch those bags one by one!", "Hip, hip, hooray! You never give up! You are my math hero! Let's knock out every bag!"], "yes": ["Boing! You got it!", "Whoa! How did you do that?", "High five! Oh wait. High paw!", "Yes! I'm doing my happy hop!", "Ooh! Your brain is on fire today!", "Ha! That puzzle didn't stand a chance!", "Look at you go! Hop, hop, hooray!", "Wowza! Can you teach me that trick?", "Hee hee! You make math look easy!", "Ding ding ding! We have a winner!", "Oh yeah! Do a little victory dance!", "Yippee! One more star for my pouch!", "Confetti jab! Pow! You cracked it!", "Tail spring spin! Whee! You got it!", "Stop everything! Did you just do that? Amazing!"], "no": ["Ooh, so close! Come look at this with me.", "Oopsie! That happens to me too. Let's look together.", "Hey, I like how you tried. Let's see what happened.", "Hmm. That was a sneaky one! Let's catch the trick.", "It's okay, buddy. Every oops helps your brain grow.", "Whoops! Even kangaroos trip. Let's hop back up!", "That one was a tough cookie! Want to see the secret?", "Shake it off! Wiggle, wiggle. Now let's look again.", "Good thinking! You just need one more little hop.", "Not yet. But you're getting there. I can tell!", "Close! Shake out those gloves. We'll get it next round!", "Deep breath in. And blow it out. Now let's peek at the steps."], "all": ["Ding ding ding! Ten out of ten! You are the champion of the Number Ring!", "Wow, wow, wow! You got every single one! Happy dance time!"], "some": ["You made it to the end! Give yourself a big hug!", "Hooray, all done! I had so much fun with you!", "You kept going the whole way. That's what champions do!"], "fixed": ["Ding ding ding! You fixed every tricky one! Your ring mat is full! High paw, champ!"], "plus": ["Jab, cross, boom! That's a math combo!", "One, two, pow! You put them together!"], "minus": ["Take away, and watch 'em duck!", "Duck, dodge, done! You took it away!"], "boss": ["Boss round! Whoa, look at this last one! Shake out your paws and get ready to bounce like crazy! We're gonna jab, count, and smash this puzzle! Are you ready? Let's score!"], "level": ["Level up! Five squares on your ring mat! You're halfway to the bell! Keep hopping!", "Whoa! Five right answers! Do you feel that? That's your brain getting stronger!", "Halfway there, champ! Shake it out! Take a big breath! Now let's finish strong!"], "again": ["Hey math champs! I hope you brought a whole bunch of energy today, because we're about to hop and add like crazy! First we're gonna throw some giant number jabs! Ready to rumble? Let's rock!", "I hope you brought lots of energy today, because our brains are about to go bananas! First, let's wiggle like silly noodles. Wiggle, wiggle, wiggle! Are you ready? Let's play!", "Counting time! Show me ten fingers! Wiggle them! Now hop and count with me! One! Two! Three! Four! Five! Whoa, you're warmed up! Let's go!", "Can you count backward like a rocket ship? Crouch down low. Five! Four! Three! Two! One! Blast off! Now let's zoom into some math!", "Psst! Come closer. I've got ten secret puzzles in my pouch. Do you want to see them? Okay! Gloves up! Let's peek!", "Let's count some kangaroo punches! Jab! One! Jab! Two! Big punch! Three! Ooh, you're strong! Are you ready for some math? Let's kick!", "Can you stomp like a giant dinosaur? Stomp, stomp, stomp! Now tiptoe like a tiny mouse. Shh! Okay, puzzle time. Let's hop!", "Let's do the jelly dance! Jiggle your arms! Jiggle your belly! Now freeze! Great freezing! Let's do some math!", "Everybody spin around one time! Whoa, I'm dizzy! Take a big breath in, and blow it out. Now we're ready. Let's go, go, go!"], "ko": ["Pow! Down goes the bag!", "Boom! That bag never saw it coming!", "Jab, jab, punch! You knocked it out!", "Super punch! You are so strong at math!", "Whack! One less bag in the ring!", "Yes! You fixed it! That bag is out!"], "still": ["Wobble, wobble! It's still standing. Let's look, and then punch again!", "Ooh, that is one tough bag! Read this, and we'll try again.", "Almost! That bag will come back around. You can do it!"], "slow": ["This one is tricky! Let's slow down and do it step by step!", "Hmm. This bag is super strong! Let's take it one step at a time!", "Good for you for trying again! Let's look at it step by step!"], "help": ["Let's tag in a helper! Ask a grown-up or your teacher to look at this one with you!", "Every champ has a coach! Find a grown-up, and solve this one together!"], "team": ["You made it to the bell! I'm so proud of you! Now find a helper for the last tricky ones! High paw!"]};
+const au=new Audio(),packs={};let want=0;
+const getPack=k=>packs[k]||=fetch(`voice/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{let at=b.byteLength-VOX[k].reduce((x,y)=>x+y);if(at<0)throw 0;/* a file label may come first */return VOX[k].map(n=>URL.createObjectURL(new Blob([b.slice(at,at+=n)],{type:'audio/mpeg'})))}).catch(()=>{delete packs[k];return null});
+const play=async(k,i)=>{hush();const me=want=Math.random(),l=await getPack(k);if(me!==want)return true;if(!l)return false;au.src=l[i];try{await au.play();return true}catch(e){return me!==want||e.name==='AbortError'}};
+/* what Giggle says on its own: a different line each time, and it can be turned off */
+let loud=true;try{loud=localStorage.getItem('giggle')!=='off'}catch(e){}
+const bags={},met={},nextLine=g=>{if(!bags[g]?.length)bags[g]=LINES[g].map((_,i)=>i).sort(()=>Math.random()-.5);return bags[g].pop()};
+const giggle=(g,i)=>{if(!loud)return;let at=i;for(const k in LINES){if(k===g)break;at+=LINES[k].length}play('giggle',at)};
+const sound=()=>{$('snd').textContent=loud?'🔊':'🔇';$('snd').setAttribute('aria-label',loud?'Turn Giggle’s cheers off':'Turn Giggle’s cheers on')};
+const hush=()=>{saying=null;want=0;au.pause();try{speechSynthesis.cancel()}catch(e){}};
+/* Read to me: a male English voice, best first. A Windows laptop keeps its own voice (David), and a device with none of these uses its default. */
+const MEN=[/^(Evan|Nathan|Tom)\b.*premium/i,/^(Evan|Nathan|Tom)\b.*enhanced/i,/(Andrew|Brian|Guy|Christopher|Eric|Roger|Steffan)\b.*natural/i,/^(Evan|Nathan|Tom)\b/i,/^Aaron\b/i,/^Alex\b/i,/en-us-x-(iom|iol|tpd)/i,/^Daniel\b.*(premium|enhanced)/i,/^Daniel\b/i,/^Arthur\b/i,/^Google UK English Male/i];
+const voice=()=>{let l=[];try{l=speechSynthesis.getVoices()||[]}catch(e){}
+  if(l.some(v=>/^Microsoft David/i.test(v.name)))return null;
+  l=l.filter(v=>/^en\b/i.test((v.lang||'').replace('_','-')));for(const m of MEN){const v=l.find(v=>m.test(v.name));if(v)return v}return null};
+voice();
+const speak=(t,own)=>{hush();const u=saying=new SpeechSynthesisUtterance(t.replace(/(\d) ?[−-] ?(?=[\d(])/g,'$1 minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ')),v=own?null:voice();u.lang=v?v.lang:'en-US';if(v){u.voice=v;
+  u.onerror=e=>{if(saying===u&&!/cancel|interrupt|not-allowed/.test(e.error))speak(t,true)}}/* a higher, quicker voice sounds younger; a voice that may be female is raised only a little */
+  let david=false;try{david=speechSynthesis.getVoices().some(x=>/^Microsoft David/i.test(x.name))}catch(e){}
+  u.pitch=(v||david)&&!own?1.35:1.15;u.rate=.92;speechSynthesis.speak(u)};
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 
+/* Knockout round: each missed question is a punching bag. A right answer knocks it out; a wrong one leaves it standing, and it comes back until every bag is down. */
+const left=()=>S.set.filter(n=>!S.res[n]&&!S.help[n]); // a bag that waits for a helper is set aside
+const ring=now=>{const N=S.set.length,out=S.set.filter(n=>S.res[n]).length,gone='<path class="in" fill="#ffca2b" stroke="#e08b00" stroke-width="2.5" stroke-linejoin="round" d="M22 26 27 38 40 39 30 47 33 60 22 53 11 60 14 47 4 39 17 38Z"/>',
+  sack='<path d="M22 0V14M12 22 22 12 32 22" fill="none" stroke="#14284a" stroke-width="3"/><rect x="7" y="20" width="30" height="50" rx="9" fill="#d3111c" stroke="#5c0810" stroke-width="3"/><path d="M8.500 32H35.500M8.500 60H35.500" stroke="#fff" stroke-width="3"/><text x="22" y="53" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#fff">?</text>'.replaceAll('.500','.5');
+  const bag=(n,k)=>{const me=k===S.i,ok=S.res[n],hit=me&&now==='hit';return `<div class="bag ${me?'now '+(now||''):''}"><svg viewBox="0 0 44 76">${hit?`<g class="out">${sack}</g>${gone}<text class="pow" x="22" y="44" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="21" fill="#ffca2b" stroke="#012d7e" stroke-width="5" paint-order="stroke">POW!</text>`:ok?gone:S.help[n]?`<g opacity=".45">${sack}</g><g transform="rotate(-38 22 45)"><rect x="5" y="38" width="34" height="14" rx="7" fill="#ffd9a8" stroke="#b06a1c" stroke-width="2"/><path d="M18 42V48M26 42V48M22 42V48" stroke="#b06a1c" stroke-width="2"/></g>`:`<g>${sack}</g>`}</svg></div>`};
+  return `<div class="ko ${now==='hit'?'go':''}" role="img" aria-label="${out} of ${N} punching bags knocked out">${roo('')}<div class="bags" style="--n:${Math.min(N,5)}">${S.set.map(bag).join('')}</div></div>`};
+const boss=()=>!S.again&&S.i===9; // the last question is the boss round
 function draw(focus){
-  hush();
+  if(focus!=='quiet')hush();
   if(!S.g){show('start');return}
   if(S.done){finish(focus);return}
   show('quiz');const c=cur();
   $('dots').innerHTML=S.set.map((n,k)=>`<b class="${k<S.i||(k===S.i&&S.pick!==null)?(S.res[n]?'ok':'no'):k===S.i?'now':''}"></b>`).join('');
   $('num').textContent=`Class ${S.c} · Question ${S.i+1} of ${S.set.length}`;
+  const hi=S.i===0?S.hi:boss()?LINES.boss[0]:'';$('xi').hidden=!hi||S.pick!==null;$('xi').textContent=hi||'';
+  $('ko').hidden=!S.again;$('dots').style.visibility=S.again?'hidden':'';
+  if(S.again){const l=left().length+(S.pick!==null&&S.res[S.set[S.i]]?1:0);$('num').textContent=`Class ${S.c} · Knockout round`;
+    $('ko').innerHTML=S.pick!==null?'':ring()+`<div class="kot"><span>${S.tries[S.set[S.i]]===2?'Giggle took away two wrong answers. You can do it!':l===1?'Last bag! Get it right to knock it out.':`${l} bags to go. Get it right to knock one out!`}</span><button class="quiet" id="quit">Stop</button></div>`}
   $('q').textContent=c.q;$('pic').innerHTML=c.p||'';
   $('opts').dataset.long=c.o.some(v=>String(v).length>12)?1:0;
   $('opts').className=typeof c.a==='string'?'wide':'';
   $('opts').innerHTML=c.o.map((v,k)=>`<button data-k="${k}"><small>${'ABCDE'[k]}</small>${lab(v)}</button>`).join('');
+  const few=S.again&&S.tries[S.set[S.i]]===2&&S.pick===null;
+  if(few)[...new Set([...S.first.miss[S.set[S.i]],...c.o.keys()])].filter(j=>c.o[j]!==c.a).slice(0,Math.min(2,c.o.length-2)).forEach(j=>{const b=$('opts').children[j];b.className='off';b.disabled=true});
   $('peek').innerHTML=head(false);
   $('fb').hidden=$('next').hidden=true;
   if(S.pick!==null)answer(S.pick,false);
   if(focus){scrollTo(0,0);$('q').focus({preventScroll:true})}
 }
+let later=0;
+/* second miss: the explanation opens one step at a time, and Giggle reads each step */
+const walk=(c,n)=>{const l=[c.e,...c.s],pack='e'+S.c+'-'+S.g,base=Q[S.g].slice(0,n).reduce((a,x)=>a+1+x.s.length,0);let at=0;$('next').hidden=true;getPack(pack);
+  $('step').onclick=()=>{const t=l[at],i=base+at++,p=document.createElement('p');p.textContent=t;p.className='pop';$('walk').append(p);if(loud)play(pack,i).then(ok=>{if(!ok&&canSpeak&&c===cur())speak(t.replace(/=/g,' equals ').replace(/\+/g,' plus '))});
+    if(at<l.length)$('step').textContent=`Next step (${at+1} of ${l.length})`;else{$('step').remove();$('walk').insertAdjacentHTML('beforeend',`<p class="pop">The answer is ${c.a}.</p>${c.x||''}`);[...$('opts').children].forEach((b,j)=>{if(c.o[j]===c.a)b.className='right'});$('next').hidden=false}
+    ($('step')||$('next')).scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 function answer(k,live){
   const c=cur(),v=c.o[k],ok=v===c.a;
-  const n=S.set[S.i];S.pick=k;S.res[n]=ok;if(!S.again&&live){S.first.res[n]=ok;S.first.ans[n]=k}
-  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(c.o[j]===c.a)b.className='right';else if(j===k)b.className='wrong'});
+  const n=S.set[S.i];S.pick=k;S.res[n]=ok;if(live&&S.again){const f=S.first;if(ok){f.fix[n]=true;delete f.help[n]}else{(f.miss[n]||=[]).push(k);delete f.fix[n];S.tries[n]=(S.tries[n]||0)+1;if(S.tries[n]>2)S.help[n]=f.help[n]=true}clearTimeout(later);later=setTimeout(amend,4000)}
+  if(live){const op=/^What is [\d +]+\?$/.test(c.say||'')?'plus':/^What is [\d −]+\?$/.test(c.say||'')?'minus':'';S.mood=S.again?(ok?'ko':['still','slow','help'][Math.min(S.tries[n],3)-1]):!ok?'no':!S.again&&lit()===5?'level':op&&Math.random()<.4?op:'yes';S.line=nextLine(S.mood)}
+  const mood=S.mood||(ok?'yes':'no'),cheer=LINES[mood][S.line]||LINES[mood][0];if(!S.again&&live){S.first.res[n]=ok;S.first.ans[n]=k}
+  const slow=live&&mood==='slow',tag=S.again&&S.help[n];
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(c.o[j]===c.a){if(!slow)b.className='right'}else if(j===k)b.className='wrong'});
   $('dots').children[S.i].className=ok?'ok':'no';
   $('peek').innerHTML=head(ok);
   const note=!ok&&c.no&&c.no[v];
   $('fb').className=ok?'yes':'';
-  $('fb').innerHTML=`<h2>${ok?['Yes, you got it!','Great thinking!','That is right!','Nice work!'][S.i%4]:'Not yet. The answer is '+c.a+'.'}</h2>${note?`<p>${note}</p>`:''}<p>${c.e}</p>${c.x||''}${c.s.length?`<div class="steps">${c.s.map(t=>`<span>${t}</span>`).join('')}</div>`:''}`;
-  $('fb').hidden=$('next').hidden=false;
-  $('next').textContent=S.i+1<S.set.length?'Next question':'Finish';
-  if(live){hush();$('fb').classList.add('pop');$('fb').focus({preventScroll:true});
+  $('fb').innerHTML=slow?`<h2>${cheer}</h2><div id="walk"></div><button class="big go navy" id="step">Show me step 1</button>`:`<h2>${cheer}</h2>${tag?'<p class="ask">🙋 Look at this one with a grown-up or a teacher. <span lang="zh">请大人或老师一起看这道题。</span></p>':''}${ok?'':`<p><b>The answer is ${c.a}.</b></p>`}${note?`<p>${note}</p>`:''}<p>${c.e}</p>${c.x||''}${c.s.length?`<div class="steps">${c.s.map(t=>`<span>${t}</span>`).join('')}</div>`:''}`;
+  $('fb').insertAdjacentHTML('beforeend',S.again?ring(live?(ok?'hit':'miss'):''):mat());if(S.again)$('ko').hidden=true;
+  $('fb').hidden=$('next').hidden=false;if(slow)walk(c,n);
+  $('next').textContent=S.again?(left().length?ok?'Next bag':'Punch again':'Ring the bell!'):S.i+1<S.set.length?'Next question':'Finish';
+  if(live){hush();giggle(mood,S.line);if(ok)confetti();$('fb').classList.add('pop');$('fb').focus({preventScroll:true});
     const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    $('next').scrollIntoView({block:'end',behavior:calm?'auto':'smooth'})}
+    (slow?$('fb'):$('next')).scrollIntoView({block:'end',behavior:calm?'auto':'smooth'})}
 }
+/* Giggle's ring mat: ten squares, one lights up for each right answer, and ten rings the bell */
+const lit=()=>10-S.set.length+S.set.filter(n=>S.res[n]).length;
+const mat=()=>{const n=lit();return `<div class="mat"><div role="img" aria-label="${n} of 10 squares lit">${Array.from({length:10},(_,i)=>`<i class="${i<n?'lit':''}"></i>`).join('')}</div><span>${n===10?'🔔 Ding ding ding! Ring mat full!':`Ring mat: ${n} of 10`}</span></div>`};
+const confetti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=document.createElement('div');b.className='conf';b.setAttribute('aria-hidden','true');
+  b.innerHTML=Array.from({length:26},(_,i)=>{const a=Math.PI*(1.05+.9*Math.random()),d=90+Math.random()*170;return `<i style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d)}px;--r:${Math.round(Math.random()*720-360)}deg;background:${['#d3111c','#2563eb','#ffca2b','#f58a1f','#17a05a'][i%5]}"></i>`}).join('');document.body.append(b);setTimeout(()=>b.remove(),1300)};
 function finish(focus){
   show('end');const all=S.set,miss=all.filter(n=>!S.res[n]),r=all.length-miss.length;
   $('cheer').innerHTML=roo('yay');
-  $('endh').textContent=miss.length?'You finished!':'You got them all!';
-  $('endp').textContent=miss.length?(S.again?'Keep going. Each try makes you stronger.':`You got ${r} of ${all.length}. Now try the tricky ones again.`):(S.again?'You fixed every tricky one.':'Show someone how you solved the last one.');
-  $('list').innerHTML=all.map(n=>`<li><span>${Q[S.g][n].t}</span><b class="${S.res[n]?'ok':''}">${S.res[n]?'Got it':'Try again'}</b></li>`).join('');
-  $('retry').hidden=!miss.length;review();
+  const team=S.again&&miss.length&&!left().length,end=team?'team':miss.length?'some':S.again?'fixed':'all';if(focus||S.bye===undefined){S.bye=S.again&&miss.length&&!team?1:nextLine(end);if(focus)giggle(end,S.bye)}
+  $('endh').textContent=LINES[end][S.bye]||LINES[end][0];
+  $('endp').textContent=miss.length?(team?`${r?`You knocked out ${r}! `:''}${miss.length===1?'One bag needs':miss.length+' bags need'} a helper.`:S.again?`${r?`You knocked out ${r}! `:''}${miss.length===1?'One bag is':miss.length+' bags are'} still standing. Come back any time.`:`You got ${r} of ${all.length}. Now let’s get the tricky ones.`):(S.again?'Knockout! Every punching bag is down.':'Show someone how you solved the last one.');
+  $('endmat').innerHTML=mat();if(focus&&(team||lit()===10))confetti();
+  $('list').innerHTML=all.map(n=>`<li><span>${Q[S.g][n].t}</span><b class="${S.res[n]?'ok':''}">${S.res[n]?'Got it':S.help[n]?'With a helper':'Try again'}</b></li>`).join('');
+  $('trial').hidden=!!CODE;$('retry').hidden=!miss.length;review();if(!S.again)record();else amend();told();
   if(focus){scrollTo(0,0);$('endh').focus({preventScroll:true})}
 }
-const begin=(g,set,again=false)=>{const first=again?S.first:blank().first;if(!again)drop();const who=again?S.who:$('kid').value.trim(),day=again?S.day:(touched&&$('day').value)||today();S={...blank(S.c),who,day,g,set:set||Q[g].map((_,i)=>i),again,first};draw(true)};
+const begin=(g,set,again=false)=>{const first=again?S.first:blank().first;if(!again)drop();const who=again?S.who:$('kid').value.trim(),day=again?S.day:(touched&&$('day').value)||today();S={...blank(S.c),code:again?S.code:SHEET&&CODE&&$('share').checked?CODE:'',who,day,g,set:set||Q[g].map((_,i)=>i),again,first,...(again?{rid:S.rid,at:S.at}:{})};
+  /* each class has its own opening; a second quiz in the same class gets a different hello */
+  const g2=again?'fix':hop?'':met[S.c]?'again':'hello',i=g2==='hello'?S.c-1:g2?nextLine(g2):0;if(!again)met[S.c]=true;if(g2)S.hi=(again?'':g2==='again'?'Hi again! ':'Hi! My name is Giggle! ')+LINES[g2][i];else S.hi=LINES.more[0];const keep=hop;hop=false;
+  draw(!keep||'quiet');if(g2)giggle(g2,i);if(again)confetti();getPack(S.c+'-'+g)};
+let hop=false; // the child tapped One more quiz
+$('more').onclick=()=>{const who=S.who,day=S.day;leave();$('kid').value=who;$('day').value=day;touched=true;hop=true;giggle('more',0)};
 let touched=false;$('day').oninput=()=>{touched=true};
-const fresh=()=>{touched=false;$('kid').value='';$('day').value=today()};
-const leave=()=>{drop();fresh();S=blank(S.c);$('sum').textContent='';$('list').innerHTML=$('fb').innerHTML=$('areas').innerHTML=$('notes').innerHTML=$('endp').textContent='';draw();scrollTo(0,0)};
+const fresh=()=>{touched=false;$('kid').value='';$('code').value='';gate();$('day').value=today()};
+const leave=()=>{if(S.again)amend();drop();fresh();S=blank(S.c);$('sum').textContent='';$('list').innerHTML=$('fb').innerHTML=$('areas').innerHTML=$('notes').innerHTML=$('endp').textContent='';draw();scrollTo(0,0)};
 $('g1').onclick=()=>begin(1);$('g2').onclick=()=>begin(2);
-$('home').onclick=$('nextkid').onclick=leave;
+$('home').onclick=$('nextkid').onclick=()=>{hop=false;leave()};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b&&S.pick===null)answer(+b.dataset.k,true)};
-$('next').onclick=()=>{if(S.i+1<S.set.length){S.i++;S.pick=null}else S.done=true;draw(true)};
+$('ko').onclick=e=>{if(e.target.closest('#quit')){S.done=true;draw(true)}};
+$('next').onclick=()=>{if(S.again){if(left().length){do S.i=(S.i+1)%S.set.length;while(S.res[S.set[S.i]]||S.help[S.set[S.i]]);S.pick=null;S.hi=''}else S.done=true}
+  else if(S.i+1<S.set.length){S.i++;S.pick=null}else S.done=true;draw(true);if(!S.done&&boss())giggle('boss',0)};
 $('retry').onclick=()=>begin(S.g,S.set.filter(n=>!S.res[n]),true);
-$('say').onclick=()=>{if(S.pick===null&&!S.again)S.first.ear[S.set[S.i]]=true;speak(cur().say||cur().q)};
+$('say').onclick=()=>{if(S.pick===null&&!S.again)S.first.ear[S.set[S.i]]=true;const c=cur(),n=S.set[S.i];play(S.c+'-'+S.g,n).then(ok=>{if(!ok&&canSpeak&&c===cur())speak(c.say||c.q)})};
+$('snd').onclick=()=>{loud=!loud;try{localStorage.setItem('giggle',loud?'on':'off')}catch(e){}if(!loud)hush();sound()};sound();getPack('giggle');
 $('hero').innerHTML=roo('');
-fresh();pickClass(S.c);draw();
+$('share').checked=memo('share')==='yes';const SOON=S.c;S.c=1;fresh();pickClass(1);draw();unlock(memo('code'));
 }
 </script>
 </body>
