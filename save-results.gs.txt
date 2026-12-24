@@ -1,0 +1,66 @@
+/**
+ * CCL MK Class: saves quiz results from the website into this Google Sheet.
+ * The website can only add a row. Nobody can read the sheet through this script.
+ * @OnlyCurrentDoc
+ */
+const HEAD = ['Name', 'Test date', 'Class', 'Topic', 'Grade', 'Score', 'Out of',
+  'Calculation or picture questions right', 'Reasoning right', 'Word problems right', 'Missed',
+  'Analysis in Chinese 中文分析', 'Analysis in English', 'Received', 'ID'];
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    const raw = (e && e.postData && e.postData.contents) || '';
+    if (!raw || raw.length > 12000) return reply(false);
+    const r = JSON.parse(raw);
+    const whole = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    if (!whole(r.c, 1, 10) || !whole(r.g, 1, 2) || !whole(r.n, 1, 20) || !whole(r.score, 0, r.n)) return reply(false);
+    if (!/^[a-z0-9]{8,30}$/.test(r.id) || !/^(\d{4}-\d\d-\d\d)?$/.test(r.day || '')) return reply(false);
+
+    // at most 100 results in 10 minutes, so junk cannot flood the sheet
+    const cache = CacheService.getScriptCache(), slot = 'n' + Math.floor(Date.now() / 600000);
+    const used = Number(cache.get(slot) || 0);
+    if (used >= 100) return reply(false);
+
+    const sheet = resultsSheet();
+    // the same result sent twice is kept once
+    if (cache.get(r.id) || sheet.createTextFinder(r.id).matchEntireCell(true).findNext()) return reply(true);
+
+    const text = (v, max) => {               // plain text only, never a formula
+      const t = String(v == null ? '' : v).slice(0, max);
+      return /^[=+\-@\t\r\n']/.test(t) ? "'" + t : t;
+    };
+    const part = k => { const a = (r.areas || {})[k] || []; return whole(a[0], 0, 20) && whole(a[1], 0, 20) ? a[0] + ' of ' + a[1] : ''; };
+    sheet.appendRow([text(r.who, 24) || '(no name)', text(r.day, 10), r.c, text(r.topic, 80), r.g, r.score, r.n,
+      part('c'), part('r'), part('w'), text((Array.isArray(r.missed) ? r.missed : []).join(', '), 600), text(r.note, 3000), text(r.noteEn, 3000), new Date(), r.id]);
+    cache.put(slot, String(used + 1), 900);
+    cache.put(r.id, '1', 21600);
+    return reply(true);
+  } catch (err) {
+    return reply(false);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// opening the web address only shows this line, never any results
+function doGet() {
+  return ContentService.createTextOutput('CCL MK Class results: ready');
+}
+
+function resultsSheet() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = book.getSheetByName('Results');
+  if (!sheet) {
+    sheet = book.insertSheet('Results', 0);
+    sheet.appendRow(HEAD);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, HEAD.length).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function reply(ok) {
+  return ContentService.createTextOutput(JSON.stringify({ ok: ok })).setMimeType(ContentService.MimeType.JSON);
+}
